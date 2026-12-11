@@ -21,9 +21,9 @@ jobs:
           persist-credentials: false
       - name: Verify and unpack the approved site
         run: |
-          echo '2a69db12d042fc4f223fe3664929329828955b61cd6240b08eca430f24d623c7  ruixin-static-site.tar.gz' | sha256sum -c -
+          echo '2445ef9b91e28d1d0f39b4c15dabc3b1a277098a709b5adfe347a4d34400821d  ruixin-expanded-static-site.tar.gz' | sha256sum -c -
           mkdir public-site
-          tar -xzf ruixin-static-site.tar.gz -C public-site
+          tar -xzf ruixin-expanded-static-site.tar.gz -C public-site
           test -f public-site/index.html
           test -f public-site/contact/index.html
       - uses: actions/upload-pages-artifact@v4

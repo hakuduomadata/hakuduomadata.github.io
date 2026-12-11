@@ -1,0 +1,44 @@
+name: Publish Ruixin static site
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  package:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Verify and unpack the approved site
+        run: |
+          echo '2a69db12d042fc4f223fe3664929329828955b61cd6240b08eca430f24d623c7  ruixin-static-site.tar.gz' | sha256sum -c -
+          mkdir public-site
+          tar -xzf ruixin-static-site.tar.gz -C public-site
+          test -f public-site/index.html
+          test -f public-site/contact/index.html
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: public-site
+  deploy:
+    needs: package
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy static files to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

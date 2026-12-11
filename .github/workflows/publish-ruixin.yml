@@ -19,13 +19,16 @@ jobs:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - name: Verify and unpack the approved site
+      - name: Verify and unpack the current site release
         run: |
-          echo '2445ef9b91e28d1d0f39b4c15dabc3b1a277098a709b5adfe347a4d34400821d  ruixin-expanded-static-site.tar.gz' | sha256sum -c -
+          cat ruixin-faithful-site.tar.gz.part-01 ruixin-faithful-site.tar.gz.part-02 > ruixin-faithful-site.tar.gz
+          echo '692e0f47d7a72856189791e027bbe39376f6ed1ad367764469f40d533054d186  ruixin-faithful-site.tar.gz' | sha256sum -c -
           mkdir public-site
-          tar -xzf ruixin-expanded-static-site.tar.gz -C public-site
+          tar -xzf ruixin-faithful-site.tar.gz -C public-site
           test -f public-site/index.html
           test -f public-site/contact/index.html
+          test -f public-site/vessels/index.html
+          test -f public-site/finishes/index.html
       - uses: actions/upload-pages-artifact@v4
         with:
           path: public-site

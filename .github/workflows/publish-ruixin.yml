@@ -22,7 +22,7 @@ jobs:
       - name: Verify and unpack the current site release
         run: |
           cat ruixin-faithful-site.tar.gz.part-01 ruixin-faithful-site.tar.gz.part-02 > ruixin-faithful-site.tar.gz
-          echo '692e0f47d7a72856189791e027bbe39376f6ed1ad367764469f40d533054d186  ruixin-faithful-site.tar.gz' | sha256sum -c -
+          echo '9c3a66a030a42109928519b9d346c695f019d9a1d3a55d475c80f1a9f8432f46  ruixin-faithful-site.tar.gz' | sha256sum -c -
           mkdir public-site
           tar -xzf ruixin-faithful-site.tar.gz -C public-site
           test -f public-site/index.html
